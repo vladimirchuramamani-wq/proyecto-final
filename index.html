@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ErgoSystem-AI Audit · AndinaNet SOC</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--soft:#e8eef5;--tx:#14202e;--mut:#5a6b7d;--bd:#cdd7e2;--ac:#0b5394;--ok:#1e7a3c;--okb:#e2f4e8;--bad:#a61b1b;--badb:#fbe4e4;--war:#8a5a00;--warb:#fff3d6;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141c;--card:#151f2b;--soft:#1c2937;--tx:#e6edf5;--mut:#9aabbd;--bd:#2a3a4c;--ac:#5aa9f0;--ok:#6fd08f;--okb:#12301d;--bad:#f08a8a;--badb:#3a1616;--war:#f0c36a;--warb:#3a2c0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141c;--card:#151f2b;--soft:#1c2937;--tx:#e6edf5;--mut:#9aabbd;--bd:#2a3a4c;--ac:#5aa9f0;--ok:#6fd08f;--okb:#12301d;--bad:#f08a8a;--badb:#3a1616;--war:#f0c36a;--warb:#3a2c0e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px}
+header{border-bottom:1px solid var(--bd);padding-bottom:14px;margin-bottom:18px}
+.tag{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.04em;text-transform:uppercase}
+h1{margin:4px 0 2px;font-size:clamp(22px,4vw,30px)}h2{font-size:15px;margin:0 0 10px;color:var(--ac)}
+.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:860px){.grid{grid-template-columns:5fr 7fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.turnos{display:flex;gap:6px;flex-wrap:wrap}.turnos button{flex:1;min-width:90px;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);cursor:pointer;font-size:13px}
+.turnos button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.go{width:100%;margin-top:14px;padding:12px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--soft);border-radius:10px;padding:10px;text-align:center}.kpi b{display:block;font-size:20px;color:var(--ac)}.kpi span{font-size:12px;color:var(--mut)}
+.d{padding:10px 12px;border-radius:9px;font-size:13.5px;margin-bottom:8px;border:1px solid var(--bd)}
+.d.ok{background:var(--okb);color:var(--ok)}.d.bad{background:var(--badb);color:var(--bad)}.d.war{background:var(--warb);color:var(--war)}
+ul{padding-left:18px;font-size:13.5px}li{margin-bottom:5px}
+footer{margin-top:18px;font-size:12px;color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="tag">UTB · Ingeniería de Métodos · Gestión II-2026</div>
+<h1>ErgoSystem-AI Audit · AndinaNet SOC</h1>
+<div class="mut">Auditoría antropométrica, biomecánica y cognitiva del puesto de Ingeniero de Ciberseguridad (SOC) e Infraestructura Cloud · AndinaNet Telecomunicaciones S.A. (caso académico)<br>Integrantes: Vladimir Chura Mamani · Gabriel Gamboa Mamani</div>
+</header>
+<div class="grid">
+<section class="card">
+<h2>1. Operador del turno</h2>
+<div class="turnos" id="turnos">
+<button data-e="1580">Turno A · 1580</button><button data-e="1700" class="on">Turno B · 1700</button><button data-e="1820">Turno C · 1820</button>
+</div>
+<label for="est">Estatura del operador (mm)</label><input id="est" type="number" value="1700">
+<h2 style="margin-top:16px">2. Puesto actual medido</h2>
+<div class="row">
+<div><label for="asi">Altura asiento (mm)</label><input id="asi" type="number" value="480"></div>
+<div><label for="mes">Altura mesa (mm)</label><input id="mes" type="number" value="750"></div>
+<div><label for="dis">Distancia a pantalla (mm)</label><input id="dis" type="number" value="520"></div>
+<div><label for="db">Ruido en el SOC (dBA)</label><input id="db" type="number" value="62"></div>
+</div>
+<label for="mon">Configuración de pantallas</label>
+<select id="mon"><option value="laptop">Laptop + monitores en plano</option><option value="dos">2 monitores mal alineados</option><option value="arco">3 monitores 27" en arco (±25°)</option></select>
+<label for="ale">Gestión de alertas</label>
+<select id="ale"><option value="no">Todas las alertas con el mismo nivel</option><option value="si">Semáforo rojo / amarillo / verde</option></select>
+<button class="go" id="go">Calcular rediseño y auditar</button>
+</section>
+<section class="card">
+<h2>3. Cotas ideales del operador</h2>
+<div class="kpis">
+<div class="kpi"><b id="k1">–</b><span>Asiento</span></div>
+<div class="kpi"><b id="k2">–</b><span>Mesa sedente (M1)</span></div>
+<div class="kpi"><b id="k3">–</b><span>Mesa de pie (M2)</span></div>
+<div class="kpi"><b id="k4">–</b><span>Borde sup. monitor</span></div>
+</div>
+<h2>4. Diagnóstico</h2>
+<div id="diag"><div class="d">Elija un turno y presione “Calcular”.</div></div>
+<h2>5. Medidas de ingeniería de métodos</h2>
+<ul id="recs"></ul>
+</section>
+</div>
+<footer>ISO 7250-1 · ISO 9241-5 · ISO 11064 · ISO 8995-1 · ISO 7730 · Ciclo 45 min sedente / 12 min de pie / 3 min pausa</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#turnos button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#turnos button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('est').value=b.dataset.e;audit();});
+function audit(){
+ const E=+$('est').value||1700,f=E/1685,asA=+$('asi').value||480,meA=+$('mes').value||750,di=+$('dis').value||520,db=+$('db').value||62;
+ const asi=415*f+30,sed=asi+238*f-28,pie=1065*f+2,mon=asi+750*f,abd=Math.atan(Math.max(0,meA-sed)/320)*180/Math.PI;
+ $('k1').textContent=asi.toFixed(0)+' mm';$('k2').textContent=sed.toFixed(0)+' mm';$('k3').textContent=pie.toFixed(0)+' mm';$('k4').textContent=mon.toFixed(0)+' mm';
+ const d=[],r=[],dA=asA-asi,dM=meA-sed,sg=v=>(v>0?'+':'')+v.toFixed(0);
+ d.push(Math.abs(dA)>20?['bad',`Asiento ${sg(dA)} mm: compresión de la fosa poplítea. Calibrar silla sincrónica a ${asi.toFixed(0)} mm.`]:['ok','Altura de asiento dentro de tolerancia.']);
+ if(Math.abs(dM)>25){d.push(['bad',`Mesa ${sg(dM)} mm: abducción de hombro ≈ ${abd.toFixed(1)}°. Programar Sit-Stand: ${sed.toFixed(0)} mm sentado / ${pie.toFixed(0)} mm de pie.`]);r.push('Teclado split a −5° y mouse vertical 57° dentro de la Zona Primaria (R ≤ 380 mm).');}
+ else d.push(['ok','Plano de trabajo compatible con codos a 90°–100°.']);
+ if($('mon').value!=='arco'||di<600||di>750){d.push(['war',`Pantallas “${$('mon').selectedOptions[0].text}” a ${di} mm: búsqueda de ventanas y giro cervical. Usar 3 × 27" en arco a 680 mm.`]);r.push('M1 (0°) solo producción y validación; M2 (+25°) copiloto IA del SIEM; M3 (−25°) telemetría y tickets.');}
+ else d.push(['ok','Arquitectura de pantallas Humano–IA correcta.']);
+ if(db>42){d.push(['war',`Ruido de ${db} dBA supera 42 dBA: aislar el cuarto de racks (relación X en SLP).`]);r.push('Muro con doble vidriado y paneles NRC ≥ 0.75 entre el SOC y el cuarto de racks/UPS.');}
+ if($('ale').value==='no'){d.push(['war','Sin filtrado de alertas: riesgo de fatiga de alertas y sesgo de automatización.']);r.push('Semáforo de alertas: rojo inmediato, amarillo en el bloque de pie, verde silenciado.');}
+ r.push('Toda acción propuesta por la IA pasa primero por sandbox y checklist Human-in-the-Loop; acciones críticas con doble confirmación.');
+ r.push('Humedad relativa 45–55 % (La Paz es seca), 500 lux con UGR ≤ 16 y regla 20-20-20.');
+ $('diag').innerHTML=d.map(x=>`<div class="d ${x[0]}">${x[1]}</div>`).join('');
+ $('recs').innerHTML=r.map(x=>`<li>${x}</li>`).join('');
+}
+$('go').onclick=audit;audit();
+</script>
+</body>
+</html>
